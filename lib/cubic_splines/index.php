@@ -4,8 +4,8 @@ set_time_limit(100);
 define('GRAPH_WIDTH',  500);
 define('GRAPH_HEIGHT', 400);
 
-include_once ('classes/Plot.php');
-include_once ('classes/CubicSplines.php');
+require_once __DIR__ . '/classes/Plot.php';
+require_once __DIR__ . '/classes/CubicSplines.php';
 
 $iPoints = 15;
 $dx = (GRAPH_WIDTH - 40) / ($iPoints - 1);
@@ -13,7 +13,7 @@ $x = 20;
 
 for ($i = 0; $i < $iPoints; $i++) {
     $y = rand(20, GRAPH_HEIGHT - 20);
-    $aCoords[$x] = $y;
+    $aCoords[(int) $x] = $y;
     $x+= $dx;
 }
 
@@ -34,15 +34,12 @@ $oCurve = new CubicSplines();
 $vColor = imagecolorallocate($vImage, 225, 64, 64);
 
 $iStart = microtime(1);
-if ($oCurve) {
-    $oCurve->setInitCoords($aCoords, 1);
+$curveGraph = $oPlot;
+if ($oCurve->setInitCoords($aCoords, 1) !== false) {
     $r = $oCurve->processCoords();
-    if ($r)
+    if ($r) {
         $curveGraph = new Plot($r);
-    else
-        continue;
-} else {
-    $curveGraph = $oPlot;
+    }
 }
 
 $curveGraph->drawLine($vImage, $vColor, 10, GRAPH_HEIGHT);
@@ -56,10 +53,9 @@ $iPanelY = GRAPH_HEIGHT;
 
 imagefilledrectangle($vImage, 10, $iPanelY + 10, 20, $iPanelY + 20, $vColor);
 imagerectangle($vImage, 10, $iPanelY + 10, 20, $iPanelY + 20, $vAxisColor);
-imagettftext($vImage, 10, 0, 30, $iPanelY + 20, $vTextColor, 'Ds-digib.ttf', 'Cubic splines in PHP for graphs:         ' . $sTime . ' sec');
+imagettftext($vImage, 10, 0, 30, $iPanelY + 20, $vTextColor, __DIR__ . '/../../fonts/Vera.ttf', 'Cubic splines in PHP for graphs:         ' . $sTime . ' sec');
 
 header("Content-type: image/png");
 imagepng($vImage);
-imagedestroy($vImage);
 
 ?>
