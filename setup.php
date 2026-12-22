@@ -56,7 +56,9 @@ if (isset($_SESSION['glpi_use_mode']) && $_SESSION['glpi_use_mode'] == Session::
 if (!defined('PCLZIP_TEMPORARY_DIR')) {
    define('PCLZIP_TEMPORARY_DIR', GLPI_DOC_DIR . '/_tmp/pclzip');
 }
-include_once __DIR__ . "/vendor/autoload.php";
+if (PHP_VERSION_ID >= 80100 && is_readable(__DIR__ . '/vendor/autoload.php')) {
+   require_once __DIR__ . '/vendor/autoload.php';
+}
 
 
 /**
@@ -182,12 +184,25 @@ function plugin_version_mreporting() {
       'homepage'       => "https://github.com/itsmng/mreporting",
       'license'        => 'GPLv2+',
       'requirements'   => [
+         'php' => [
+            'min' => '8.1',
+            'exts' => ['zip' => ['required' => true]],
+         ],
          'glpi' => [
             'min' => PLUGIN_MREPORTING_MIN_ITSMNG,
             'max' => PLUGIN_MREPORTING_MAX_ITSMNG,
          ]
       ]
    ];
+}
+
+function plugin_mreporting_check_prerequisites() : bool {
+   if (!is_readable(__DIR__ . '/vendor/autoload.php')) {
+      echo "Run composer install --no-dev in the plugin directory<br>";
+      return false;
+   }
+
+   return true;
 }
 
 function includeAdditionalLanguageFiles() {

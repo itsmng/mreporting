@@ -1231,11 +1231,10 @@ class PluginMreportingCommon extends CommonDBTM {
 
       $path = GLPI_PLUGIN_DOC_DIR."/mreporting/" . $params[0]['f_name'] . ".png";
 
-      if (is_file($path)) {
-         list($image_width, $image_height) = @getimagesize($path);
-         $image_width *= Odf::PIXEL_TO_CM;
-         $image_height *= Odf::PIXEL_TO_CM * 17 / $image_width;
-         $odf->setImage('image', $path, -1, 17, $image_height);
+      $size = is_file($path) ? @getimagesize($path) : false;
+      if ($size && $size[0] > 0) {
+         $width = 17;
+         $odf->setImage('image', $path, -1, $width, $width * $size[1] / $size[0]);
       } else {
          $odf->setVars('image', "", true, 'UTF-8');
       }

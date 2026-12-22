@@ -4,29 +4,31 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "c075ea64d0b531d394b58a910cf735ee",
+    "content-hash": "41b50f01c034cbb88eb1e97a4ab488ef",
     "packages": [
         {
             "name": "sboden/odtphp",
-            "version": "2.2.1",
+            "version": "3.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sboden/odtphp.git",
-                "reference": "ae50a5964c96636eb633b66d34a58d44ce0ad81c"
+                "reference": "989e51fa6edaaf9010b27aa14c5556ca4f14f6f2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sboden/odtphp/zipball/ae50a5964c96636eb633b66d34a58d44ce0ad81c",
-                "reference": "ae50a5964c96636eb633b66d34a58d44ce0ad81c",
+                "url": "https://api.github.com/repos/sboden/odtphp/zipball/989e51fa6edaaf9010b27aa14c5556ca4f14f6f2",
+                "reference": "989e51fa6edaaf9010b27aa14c5556ca4f14f6f2",
                 "shasum": ""
             },
             "require": {
-                "php": ">=5.2.4"
+                "php": ">=8.1"
             },
             "require-dev": {
-                "phpunit/phpunit": "4.*",
-                "scrutinizer/ocular": "~1.1",
-                "symfony/var-dumper": "^2.7"
+                "dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+                "drupal/coder": "^8.3",
+                "phpunit/phpunit": "^10.4",
+                "scrutinizer/ocular": "^1.9",
+                "symfony/var-dumper": "^6.4"
             },
             "type": "library",
             "extra": {
@@ -47,16 +49,16 @@
                 "GPL-3.0-only"
             ],
             "description": "ODT document generator (plugin replacement for cybermonde/odtphp)",
-            "homepage": "https://github.com/cybermonde/odtphp",
+            "homepage": "https://github.com/sboden/odtphp",
             "keywords": [
                 "odt",
                 "php"
             ],
             "support": {
                 "issues": "https://github.com/sboden/odtphp/issues",
-                "source": "https://github.com/sboden/odtphp/tree/2.2.1"
+                "source": "https://github.com/sboden/odtphp/tree/3.2.1"
             },
-            "time": "2022-12-07T22:24:48+00:00"
+            "time": "2025-07-24T20:26:09+00:00"
         }
     ],
     "packages-dev": [
@@ -572,11 +574,11 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": "^7.2"
+        "php": "^8.1"
     },
     "platform-dev": {},
     "platform-overrides": {
-        "php": "7.2.0"
+        "php": "8.1.0"
     },
     "plugin-api-version": "2.6.0"
 }
